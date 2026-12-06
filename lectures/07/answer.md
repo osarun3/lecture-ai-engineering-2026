@@ -8,13 +8,15 @@
 - STEP 3 の plan のうち、`aws_lambda_function.chat` のブロック（`# aws_lambda_function.chat will be created` の行から、対応する `}` まで）：
 
 ```text
-
+Plan: 36 to add, 0 to change, 0 to destroy.
 ```
 
-- STEP 4 の apply の最後の行：
-- STEP 4 の `cloudfront_distribution_id`：
-- STEP 5 のログイン前の API の結果（`curl` の 1 行目）：
-- STEP 5 の Lambda のログ（STEP 5 の手順 7 のコマンドで表示された行）：
+- STEP 4 の apply の最後の行：Apply complete! Resources: 36 added, 0 changed, 0 destroyed.
+- STEP 4 の `cloudfront_distribution_id`："E300BJK5KKRFJC"
+- STEP 5 のログイン前の API の結果（`curl` の 1 行目）：HTTP/2 401 
+- STEP 5 の Lambda のログ（STEP 5 の手順 7 のコマンドで表示された行）："role": "assistant"}}, "stopReason": "end_turn", "usage": {"inputTokens": 10, "outputTokens": 412, "totalTokens": 422, "cacheReadInputTokenCount": 0, "cacheWriteInputTokenCount": 0}}
+2026-12-06T20:55:28.106000+00:00 2026/12/06/[$LATEST]d67e691b162a4ddda4ca22e2d697d300 END RequestId: 5e0c91c0-7790-43fb-9f8c-1e79a12e0100
+2026-12-06T20:55:28.106000+00:00 2026/12/06/[$LATEST]d67e691b162a4ddda4ca22e2d697d300 REPORT RequestId: 5e0c91c0-7790-43fb-9f8c-1e79a12e0100    Duration: 4813.36 ms    Billed Duration: 5199 ms        Memory Size: 128 MB     Max Memory Used: 90 MB  Init Duration: 384.75 ms
 
 ```text
 
