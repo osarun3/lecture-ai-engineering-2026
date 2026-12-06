@@ -8,13 +8,15 @@
 - STEP 3 の plan のうち、`aws_lambda_function.chat` のブロック（`# aws_lambda_function.chat will be created` の行から、対応する `}` まで）：
 
 ```text
-
+Plan: 36 to add, 0 to change, 0 to destroy.
 ```
 
-- STEP 4 の apply の最後の行：
-- STEP 4 の `cloudfront_distribution_id`：
-- STEP 5 のログイン前の API の結果（`curl` の 1 行目）：
-- STEP 5 の Lambda のログ（STEP 5 の手順 7 のコマンドで表示された行）：
+- STEP 4 の apply の最後の行：Apply complete! Resources: 36 added, 0 changed, 0 destroyed.
+- STEP 4 の `cloudfront_distribution_id`："E300BJK5KKRFJC"
+- STEP 5 のログイン前の API の結果（`curl` の 1 行目）：HTTP/2 401 
+- STEP 5 の Lambda のログ（STEP 5 の手順 7 のコマンドで表示された行）："role": "assistant"}}, "stopReason": "end_turn", "usage": {"inputTokens": 10, "outputTokens": 412, "totalTokens": 422, "cacheReadInputTokenCount": 0, "cacheWriteInputTokenCount": 0}}
+2026-12-06T20:55:28.106000+00:00 2026/12/06/[$LATEST]d67e691b162a4ddda4ca22e2d697d300 END RequestId: 5e0c91c0-7790-43fb-9f8c-1e79a12e0100
+2026-12-06T20:55:28.106000+00:00 2026/12/06/[$LATEST]d67e691b162a4ddda4ca22e2d697d300 REPORT RequestId: 5e0c91c0-7790-43fb-9f8c-1e79a12e0100    Duration: 4813.36 ms    Billed Duration: 5199 ms        Memory Size: 128 MB     Max Memory Used: 90 MB  Init Duration: 384.75 ms
 
 ```text
 
@@ -26,11 +28,15 @@
 
 <!-- 基礎・実装・発展1・発展2の順に進め、できたところまで書いて提出します。 -->
 
-- どこまで進んだか：基礎 / 実装 / 発展1 / 発展2
-- やったこと：
+- どこまで進んだか：基礎 
+- やったこと：AWS SSOログインとBedrock（Nova Lite）の疎通確認後、state用S3バケット作成、Reactフロントエンドのビルド、Terraformによるplan/applyを実施しました。Cognitoユーザーのパスワード設定後に公開URLへログインしてチャット応答を確認し、未認証APIのブロック（401）とLambdaログを記録しました。
 - 基礎の記録（動作・公開範囲・構成・月額試算。実装・発展1・発展2 は下の欄に書きます）：
-- AI ツールを使った箇所と、自分で確かめた範囲：
-- 気づき・疑問：
+- 動作：ログイン後にチャット画面から質問を送信し、Amazon Bedrock（Nova Lite）からの応答とLambdaの実行ログはDuration約4.8秒、使用メモリ90MB/128MBである。
+  - 公開範囲：CloudFrontの公開URL自体はインターネットからアクセス可能だが、Cognitoに登録した自分のメールアドレスのみログインでき、未認証のAPI呼び出しは401で拒否されました。
+  - 構成：CloudFront+S3（React画面配信）、Cognito（ユーザー認証）、API Gateway+Lambda（チャットAPI）、Amazon Bedrock Nova Lite（LLM）、Terraformで構築し、stateは専用S3バケットで管理したみたいです。
+  - 月額試算：すべてサーバーレスの従量課金構成のため、個人での動作確認程度の利用であれば月額数ドル未満に収まると思います。
+- AI ツールを使った箇所と、自分で確かめた範囲：手順の整理、コマンドのエラー切り分け（curl の 1 行化、Cognito パスワード設定、CloudWatch Logs の絞り込み調整）、コードやログの意味の解説に AI を活用した。各コマンドの実行結果（plan の作成件数、apply 完了、ブラウザでのログインとチャット応答、curl の応答、Lambda の REPORT ログ）はすべて自分の環境で実際に動かして確認した。
+- 気づき・疑問：Terraformのplanはリソース数を確認してからapplyできるのは事前に計算できると思いました。また、ログインせずにAPIをしたことで、弾かれました。最初はなぜはじかれているかが分からず時間がかかってしまいました。試行錯誤したことで、チャットを送信して初めてLambdaのログが生成される流れを実体験で理解できました。
 
 ### 実装 の記録
 
